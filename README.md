@@ -80,17 +80,19 @@ Top candidates (based on docking score and MD stability) will be saved to `resul
 
 ### Generation Performance
 
+Epoch 199, the run saved in `Aptamer-Generation/training_results` and `Aptamer-Generation/weights`.
+
 | Metric | RNA (Real) | RNA (Generated) | DNA (Real) | DNA (Generated) |
 |--------|------------|-----------------|------------|-----------------|
-| **GC Content** | 0.534 | 0.537 | 0.525 | 0.536 |
-| **MFE (kcal/mol)** | -10.54 | -9.17 | -12.13 | -8.26 |
-| **Avg. Length** | 51.06 | 47.09 | 52.83 | 42.74 |
-| **Levenshtein Dist.** | — | 21.96 | — | 20.15 |
+| **GC Content** | 0.534 | 0.527 | 0.525 | 0.540 |
+| **MFE (kcal/mol)** | -10.54 | -8.27 | -12.13 | -8.43 |
+| **Avg. Length** | 51.06 | 45.50 | 52.83 | 42.58 |
+| **Levenshtein Dist.** | — | 21.24 | — | 20.02 |
 
 **Interpretation:**
 - **GC Content:** Nearly identical to real data, ensuring chemical validity.
 - **MFE:** Slightly higher (less negative) than real data, indicating good but not perfect thermodynamic stability. This will be improved via RL.
-- **Length:** ~42-47 bp, which corresponds to the functional binding core of aptamers.
+- **Length:** ~43-46 bp, which corresponds to the functional binding core of aptamers.
 - **Levenshtein Distance:** ~20-22, confirming high sequence diversity (not memorization).
 
 ## 🧠 Technical Highlights
