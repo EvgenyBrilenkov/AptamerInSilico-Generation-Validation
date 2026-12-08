@@ -90,10 +90,10 @@ Epoch 199, the run saved in `Aptamer-Generation/training_results` and `Aptamer-G
 | **Levenshtein Dist.** | — | 21.24 | — | 20.02 |
 
 **Interpretation:**
-- **GC Content:** Nearly identical to real data, ensuring chemical validity.
-- **MFE:** Slightly higher (less negative) than real data, indicating good but not perfect thermodynamic stability. This will be improved via RL.
-- **Length:** ~43-46 bp, which corresponds to the functional binding core of aptamers.
-- **Levenshtein Distance:** ~20-22, confirming high sequence diversity (not memorization).
+- **GC Content:** 0.540 DNA and 0.527 RNA, within 0.02 of the real sequences (0.525 and 0.534).
+- **Length:** 42.58 bp DNA and 45.50 bp RNA, shorter than the training sequences at 52.83 and 51.06.
+- **MFE:** -8.43 DNA and -8.27 RNA. Real sequences are -12.13 and -10.54, the length-matched random baseline is -11.27 and -10.17. Per nucleotide the gap remains: -0.198 vs -0.230 and -0.213 DNA, -0.182 vs -0.206 and -0.199 RNA.
+- **Levenshtein Distance:** 20.02 DNA and 21.24 RNA to the nearest training sequence. The baseline distances are 24.59 and 23.70 at the real sequence length, so the raw numbers are reported side by side with the lengths.
 
 ## 🧠 Technical Highlights
 
