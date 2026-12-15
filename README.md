@@ -2,9 +2,9 @@
 
 ## Overview
 
-This repository implements a complete computational pipeline for the **generation** and **in silico validation** of high-affinity aptamers. The project combines deep learning (WGAN-GP) for sequence generation with structural bioinformatics (folding, docking, molecular dynamics) for validation.
+This repository contains a WGAN-GP generator of DNA and RNA aptamer sequences and the scripts of an in silico validation cascade. The online part of this submission is generation.
 
-**Goal:** Replace costly, time-consuming experimental screening (SELEX) with an AI-driven workflow that generates novel aptamer candidates and rigorously validates their binding potential.
+**Goal:** Propose chemically plausible aptamer sequences before a wet-lab screen. The runnable service returns those sequences. A local affinity call exists only so the endpoint can be shown; it is not a reliable binding measurement.
 
 ## 🏗️ Pipeline Architecture
 
@@ -19,14 +19,14 @@ Generates novel DNA/RNA aptamer sequences using a modified Wasserstein GAN with 
 - Entropy regularization to ensure diversity
 - Upsample + Conv1d architecture to avoid artifacts
 
-**Output:** A library of 1000+ chemically valid, diverse aptamer sequences.
+**Output:** Sequences from the saved generator, epoch 199. The service returns 1 to 64 sequences per call.
 
 📂 **Repository:** [aptamer-generation](./Aptamer-Generation/)
 
 ---
 
 ### 2. 🔬 Validation (In Silico Pipeline)
-A 6-block automated workflow to assess the binding affinity and stability of generated aptamers.
+A 6-block workflow for binding and stability. It is not deployed in this submission. The team asked not to publish the external model weights and data, and folding, docking, and MD need a cluster. Checked-in files from an earlier batch run on known pairs: `Aptamer-Validation/docking_candidates/candidates_for_docking.csv` and `Aptamer-Validation/docking_results/final_ranked_candidates_hdock.csv`.
 
 **Blocks:**
 1. **ML Screening & Consensus:** Predict binding probability using Apipred, AptaTrans, AptaNet.
@@ -36,7 +36,7 @@ A 6-block automated workflow to assess the binding affinity and stability of gen
 5. **Molecular Docking:** Predict protein-aptamer complexes with HDOCK.
 6. **Coarse-Grained MD:** Validate complex stability using Martini 3 force field in GROMACS.
 
-**Output:** Ranked list of aptamer candidates with docking scores and MD stability metrics.
+**Checked-in output:** the consensus shortlist and the HDOCK score table from that earlier run. MD trajectories are not part of this submission.
 
 📂 **Repository:** [aptamer-validation](./Aptamer-Validation/)
 
@@ -70,11 +70,29 @@ aptamer-discovery-pipeline/
 │   ├── run_benchmarks_and_consensus.py
 │   └── README.md
 │
+├── inference/                   # local generation service
+│   ├── server.py
+│   ├── model.py
+│   ├── page.html
+│   └── weights/
+│
+├── docs/ml_system_design_doc.md
+│
 └── README.md                    # This file
 ```
 
+## Online service
+
+From the repository root:
+
+```bash
+python inference/server.py
+```
+
+Open `http://127.0.0.1:8765/`. Choose DNA or RNA and a count from 1 to 64, then generate. The affinity button calls a local model so the endpoint exists. That score is not a reliable affinity: the validation cascade is not deployed here.
+
 ### Analyze Results
-Top candidates (based on docking score and MD stability) will be saved to `results/`.
+The synthesis shortlist from the earlier batch run is the HDOCK table `Aptamer-Validation/docking_results/final_ranked_candidates_hdock.csv`.
 
 ## 📊 Results Summary
 
@@ -104,10 +122,12 @@ Epoch 199, the run saved in `Aptamer-Generation/training_results` and `Aptamer-G
 - **Entropy Regularization:** Prevents mode collapse.
 
 ### Validation
-- **Consensus ML:** Combines 3 independent models (Apipred, AptaTrans, AptaNet) for robust screening.
-- **ESMFold:** State-of-the-art protein structure prediction.
+These blocks describe the cascade. The online service does not run them.
+
+- **Consensus ML:** Three models (Apipred, AptaTrans, AptaNet) on known pairs in the earlier batch run.
+- **ESMFold:** Protein structure prediction, with AlphaFold DB when a long chain does not fold.
 - **NSP Assembly:** Generates multiple 3D conformations per aptamer to account for flexibility.
-- **HDOCK:** Fast, accurate protein-RNA docking.
+- **HDOCK:** Protein-aptamer docking. The checked-in table is `final_ranked_candidates_hdock.csv`.
 - **Martini 3 MD:** Coarse-grained simulation for long-timescale stability assessment.
 
 ## 🔮 Future Work

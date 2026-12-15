@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Генерация аптамеров</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 760px; margin: 32px auto; padding: 0 16px; color: #1c1c1c; }
+    h1 { font-size: 1.4rem; font-weight: normal; }
+    label { display: block; margin: 12px 0 4px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; }
+    textarea { min-height: 120px; }
+    button { margin-top: 12px; margin-right: 8px; padding: 6px 14px; }
+    .row { display: flex; gap: 16px; }
+    .row > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.92rem; }
+    th, td { text-align: left; border-bottom: 1px solid #ccc; padding: 4px 6px; vertical-align: top; }
+    td.seq { font-family: Consolas, monospace; word-break: break-all; }
+    .note { color: #444; font-size: 0.92rem; }
+    .error { color: #8a1f1f; }
+  </style>
+</head>
+<body>
+  <h1>Генерация аптамеров</h1>
+  <p class="note">Сначала выберите DNA или RNA и число последовательностей. Генерация - основной результат. Затем можно вставить белок и вызвать ручку вероятности.</p>
+  <div class="row">
+    <div>
+      <label for="alphabet">Алфавит</label>
+      <select id="alphabet">
+        <option value="dna">DNA</option>
+        <option value="rna">RNA</option>
+      </select>
+    </div>
+    <div>
+      <label for="count">Количество, от 1 до 64</label>
+      <input id="count" type="number" min="1" max="64" value="8">
+    </div>
+    <div>
+      <label for="seed">Seed, необязательно</label>
+      <input id="seed" type="number" placeholder="пусто">
+    </div>
+  </div>
+  <button id="generate" type="button">Сгенерировать</button>
+  <label for="protein">Последовательность белка</label>
+  <textarea id="protein" placeholder="Одна буква аминокислоты за другой, без пробелов"></textarea>
+  <p class="note">Вероятность считает локальная модель по метке из таблицы. Кнопка показывает вызов: полный каскад валидации здесь не запущен, веса внешних моделей не публикуются, докинг и MD требуют кластер.</p>
+  <button id="score" type="button">Посчитать связывание</button>
+  <p id="status" class="note"></p>
+  <table id="result" hidden>
+    <thead>
+      <tr>
+        <th>Последовательность</th>
+        <th>Длина</th>
+        <th>GC</th>
+        <th>Вероятность</th>
+        <th>Метка</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    const sequences = [];
+
+    function showStatus(text, isError) {
+      const node = document.getElementById("status");
+      node.textContent = text;
+      node.className = isError ? "error" : "note";
+    }
+
+    function render(rows) {
+      const table = document.getElementById("result");
+      const body = table.querySelector("tbody");
+      body.replaceChildren();
+      for (const row of rows) {
+        const tr = document.createElement("tr");
+        const cells = [
+          row.sequence,
+          row.length,
+          row.gc,
+          row.binding_probability === undefined ? "" : row.binding_probability,
+          row.binding_label === undefined ? "" : row.binding_label,
+        ];
+        cells.forEach((value, index) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          if (index === 0) td.className = "seq";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      }
+      table.hidden = rows.length === 0;
+    }
+
+    async function post(path, payload) {
+      const response = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "request failed");
+      return data;
+    }
+
+    document.getElementById("generate").addEventListener("click", async () => {
+      const alphabet = document.getElementById("alphabet").value;
+      const n = Number(document.getElementById("count").value);
+      const seedText = document.getElementById("seed").value.trim();
+      const payload = { alphabet, n };
+      if (seedText !== "") payload.seed = Number(seedText);
+      try {
+        const data = await post("/generate", payload);
+        sequences.splice(0, sequences.length, ...data.sequences);
+        render(data.sequences);
+        showStatus("Сгенерировано " + data.n + ", средняя длина " + data.mean_length + ", средний GC " + data.mean_gc + ".");
+      } catch (error) {
+        showStatus(error.message, true);
+      }
+    });
+
+    document.getElementById("score").addEventListener("click", async () => {
+      const alphabet = document.getElementById("alphabet").value;
+      const protein = document.getElementById("protein").value.trim();
+      if (sequences.length === 0) {
+        showStatus("Сначала сгенерируйте последовательности.", true);
+        return;
+      }
+      try {
+        const data = await post("/affinity", {
+          alphabet,
+          sequences: sequences.map((row) => row.sequence),
+          target_seq: protein,
+        });
+        sequences.splice(0, sequences.length, ...data.sequences);
+        render(data.sequences);
+        showStatus("Порог метки " + data.threshold + ", средняя вероятность " + data.mean_binding_probability + ".");
+      } catch (error) {
+        showStatus(error.message, true);
+      }
+    });
+  </script>
+</body>
+</html>

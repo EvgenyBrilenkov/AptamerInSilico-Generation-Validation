@@ -73,4 +73,4 @@ pre-commit run --all-files
 | Кавычки | двойные |
 | Отступ | пробелы |
 
-`Aptamer-Validation/Snakefile` в проверку не входит: это Snakemake, а не обычный Python. CSV, веса моделей, MDP-файлы и прочие не-Python файлы Ruff тоже не смотрит.
+`Aptamer-Validation/Snakefile` Ruff пропускает: файл написан на Snakemake. CSV, веса моделей и MDP-файлы Ruff тоже пропускает.
