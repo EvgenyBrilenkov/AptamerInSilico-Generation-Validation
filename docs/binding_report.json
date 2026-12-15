@@ -1,0 +1,251 @@
+{
+  "selection": "max ROC AUC on 5-fold GroupKFold by aptamer",
+  "grid_size": 24,
+  "dna": {
+    "alphabet": "dna",
+    "features": "k-mer 1-4, amino-acid composition, aptamer length, GC, protein length",
+    "chosen_params": {
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0,
+      "max_iter": 250
+    },
+    "top_settings": [
+      {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "l2_regularization": 0.0,
+        "oof_roc_auc": 0.819,
+        "oof_average_precision": 0.721
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0,
+        "oof_roc_auc": 0.811,
+        "oof_average_precision": 0.733
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.793,
+        "oof_average_precision": 0.709
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.787,
+        "oof_average_precision": 0.693
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": null,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.771,
+        "oof_average_precision": 0.7
+      }
+    ],
+    "oof_by_aptamer": {
+      "threshold": 0.4006,
+      "roc_auc": 0.819,
+      "average_precision": 0.721,
+      "accuracy": 0.767,
+      "precision": 0.874,
+      "recall": 0.362,
+      "f1": 0.512
+    },
+    "oof_by_aptamer_at_0_5": {
+      "threshold": 0.5,
+      "roc_auc": 0.819,
+      "average_precision": 0.721,
+      "accuracy": 0.767,
+      "precision": 0.887,
+      "recall": 0.355,
+      "f1": 0.507
+    },
+    "length_gc_baseline_by_aptamer": {
+      "threshold": 0.5696,
+      "roc_auc": 0.775,
+      "average_precision": 0.537,
+      "accuracy": 0.763,
+      "precision": 0.605,
+      "recall": 0.852,
+      "f1": 0.708
+    },
+    "oof_by_protein": {
+      "threshold": 0.0002,
+      "roc_auc": 0.952,
+      "average_precision": 0.944,
+      "accuracy": 0.707,
+      "precision": 0.537,
+      "recall": 0.964,
+      "f1": 0.69
+    },
+    "train_majority_accuracy": 0.663,
+    "test": {
+      "threshold": 0.4006,
+      "roc_auc": 0.81,
+      "average_precision": 0.792,
+      "accuracy": 0.84,
+      "precision": 0.924,
+      "recall": 0.601,
+      "f1": 0.728
+    },
+    "test_majority_accuracy": 0.643,
+    "model_path": "inference/weights/binding_dna.joblib",
+    "test_new_aptamer": {
+      "threshold": 0.4006,
+      "roc_auc": 0.951,
+      "average_precision": 0.935,
+      "accuracy": 0.928,
+      "precision": 0.945,
+      "recall": 0.854,
+      "f1": 0.897
+    }
+  },
+  "rna": {
+    "alphabet": "rna",
+    "train_rows": 384,
+    "train_positives": 186,
+    "mixed_proteins_only": true,
+    "features": "k-mer 1-4, amino-acid composition, aptamer length, GC, protein length",
+    "chosen_params": {
+      "learning_rate": 0.1,
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "max_iter": 250
+    },
+    "top_settings": [
+      {
+        "learning_rate": 0.1,
+        "max_depth": null,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.808,
+        "oof_average_precision": 0.813
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.803,
+        "oof_average_precision": 0.784
+      },
+      {
+        "learning_rate": 0.05,
+        "max_depth": null,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.801,
+        "oof_average_precision": 0.78
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": null,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0,
+        "oof_roc_auc": 0.801,
+        "oof_average_precision": 0.814
+      },
+      {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "oof_roc_auc": 0.798,
+        "oof_average_precision": 0.804
+      }
+    ],
+    "oof_by_aptamer": {
+      "threshold": 0.4759,
+      "roc_auc": 0.808,
+      "average_precision": 0.813,
+      "accuracy": 0.716,
+      "precision": 0.673,
+      "recall": 0.806,
+      "f1": 0.733
+    },
+    "oof_by_aptamer_at_0_5": {
+      "threshold": 0.5,
+      "roc_auc": 0.808,
+      "average_precision": 0.813,
+      "accuracy": 0.714,
+      "precision": 0.678,
+      "recall": 0.78,
+      "f1": 0.725
+    },
+    "length_gc_baseline_by_aptamer": {
+      "threshold": 0.5283,
+      "roc_auc": 0.575,
+      "average_precision": 0.547,
+      "accuracy": 0.576,
+      "precision": 0.568,
+      "recall": 0.516,
+      "f1": 0.541
+    },
+    "oof_by_protein": {
+      "threshold": 0.4759,
+      "roc_auc": 0.339,
+      "average_precision": 0.373,
+      "accuracy": 0.385,
+      "precision": 0.162,
+      "recall": 0.065,
+      "f1": 0.092
+    },
+    "train_majority_accuracy": 0.516,
+    "test": {
+      "threshold": 0.4759,
+      "roc_auc": 0.534,
+      "average_precision": 0.3,
+      "accuracy": 0.738,
+      "precision": 0.203,
+      "recall": 0.226,
+      "f1": 0.214
+    },
+    "test_majority_accuracy": 0.842,
+    "model_path": "inference/weights/binding_rna.joblib",
+    "test_on_train_proteins": {
+      "threshold": 0.4759,
+      "roc_auc": 0.925,
+      "average_precision": 0.933,
+      "accuracy": 0.783,
+      "precision": 0.733,
+      "recall": 0.846,
+      "f1": 0.786
+    },
+    "test_on_train_proteins_rows": 83,
+    "test_on_train_proteins_majority_accuracy": 0.53,
+    "test_mixed_proteins": {
+      "threshold": 0.4759,
+      "roc_auc": 0.405,
+      "average_precision": 0.384,
+      "accuracy": 0.529,
+      "precision": 0.277,
+      "recall": 0.148,
+      "f1": 0.193
+    },
+    "test_mixed_majority_accuracy": 0.62,
+    "test_new_aptamer": {
+      "threshold": 0.4759,
+      "roc_auc": 0.653,
+      "average_precision": 0.438,
+      "accuracy": 0.778,
+      "precision": 0.331,
+      "recall": 0.323,
+      "f1": 0.327
+    },
+    "train_proteins": 42
+  },
+  "threshold_rule": "max accuracy on aptamer-grouped out-of-fold scores",
+  "rna_note": "RNA is fit on the 42 train proteins that have both labels. Operating metrics: oof_by_aptamer and test_on_train_proteins."
+}
