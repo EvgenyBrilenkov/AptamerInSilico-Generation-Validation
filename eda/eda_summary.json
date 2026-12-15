@@ -296,7 +296,8 @@
       "random_mean_len": 52.83,
       "random_mean_min_levenshtein": 24.59,
       "random_median_min_levenshtein": 19.0,
-      "note": "MFE не считался: в этом прогоне ViennaRNA не вызывался"
+      "real_mean_mfe": -12.13,
+      "random_mean_mfe": -11.27
     },
     "rna": {
       "n": 280,
@@ -306,7 +307,8 @@
       "random_mean_len": 51.06,
       "random_mean_min_levenshtein": 23.7,
       "random_median_min_levenshtein": 20.0,
-      "note": "MFE не считался: в этом прогоне ViennaRNA не вызывался"
+      "real_mean_mfe": -10.54,
+      "random_mean_mfe": -10.17
     }
   },
   "shortlist_novelty": {
@@ -433,7 +435,6 @@
   "rna_contains_T": 42,
   "candidates": {
     "file_lines": 31,
-    "junk_first_line": "cat candidates_for_docking.csv",
     "rows": 29,
     "unique_aptamers": 28,
     "unique_targets": 12,

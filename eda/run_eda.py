@@ -156,10 +156,9 @@ def save_balance_and_proteins(dna: pd.DataFrame, rna: pd.DataFrame) -> None:
 
 def load_candidates() -> tuple[pd.DataFrame, dict]:
     raw = CANDIDATES.read_text(encoding="utf-8").splitlines()
-    frame = pd.read_csv(CANDIDATES, skiprows=1)
+    frame = pd.read_csv(CANDIDATES)
     info = {
         "file_lines": len(raw),
-        "junk_first_line": raw[0] if raw else "",
         "rows": int(len(frame)),
         "unique_aptamers": int(frame["apt_seq"].nunique()),
         "unique_targets": int(frame["target_seq"].nunique()),
@@ -389,6 +388,17 @@ def _levenshtein(left: str, right: str) -> int:
     return previous[-1]
 
 
+def _mean_mfe(seqs: list[str]):
+    try:
+        import RNA
+    except ImportError:
+        return None
+    if not seqs:
+        return None
+    values = [RNA.fold(seq)[1] for seq in seqs]
+    return round(float(np.mean(values)), 2)
+
+
 def random_sequence_baseline(frame: pd.DataFrame, rna: bool, seed: int = 42) -> dict:
     seqs = frame.drop_duplicates("apt_seq")["apt_seq"].str.upper()
     # Тот же отбор, что в dna_seq_gen.py / rna_seq_gen.py: чужая буква выкидывается.
@@ -431,7 +441,8 @@ def random_sequence_baseline(frame: pd.DataFrame, rna: bool, seed: int = 42) -> 
         "random_mean_len": round(float(np.mean([len(seq) for seq in random_seqs])), 2),
         "random_mean_min_levenshtein": round(float(np.mean(distances)), 2),
         "random_median_min_levenshtein": round(float(np.median(distances)), 2),
-        "note": "MFE не считался: в этом прогоне ViennaRNA не вызывался",
+        "real_mean_mfe": _mean_mfe(seqs),
+        "random_mean_mfe": _mean_mfe(random_seqs),
     }
 
 
